@@ -74,21 +74,25 @@ export function createForm(input: CreateFormInput, folderId?: string) {
   }).then(({ form }) => form)
 }
 
-export function getForm(formId: string) {
-  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}`).then(
+function ownerQuery(ownerId?: string) {
+  return ownerId ? `?ownerId=${encodeURIComponent(ownerId)}` : ''
+}
+
+export function getForm(formId: string, ownerId?: string) {
+  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}${ownerQuery(ownerId)}`).then(
     ({ form }) => form,
   )
 }
 
-export function updateForm(formId: string, input: UpdateFormInput) {
-  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}`, {
+export function updateForm(formId: string, input: UpdateFormInput, ownerId?: string) {
+  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}${ownerQuery(ownerId)}`, {
     method: 'PUT',
     body: JSON.stringify(input),
   }).then(({ form }) => form)
 }
 
-export function publishForm(formId: string) {
-  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}/publish`, {
+export function publishForm(formId: string, ownerId?: string) {
+  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}/publish${ownerQuery(ownerId)}`, {
     method: 'POST',
   }).then(({ form }) => form)
 }
@@ -110,8 +114,8 @@ export function submitForm(shareToken: string, answers: Record<string, string | 
   ).then(({ submission }) => submission)
 }
 
-export function getFormSubmissions(formId: string) {
+export function getFormSubmissions(formId: string, ownerId?: string) {
   return apiRequest<{ form: FormRecord; submissions: FormSubmission[] }>(
-    `/forms/${encodeURIComponent(formId)}/submissions`,
+    `/forms/${encodeURIComponent(formId)}/submissions${ownerQuery(ownerId)}`,
   )
 }

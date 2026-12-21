@@ -11,6 +11,8 @@ import { SignUpPage } from './pages/SignUpPage'
 import { WorkspacePage } from './pages/WorkspacePage'
 import { ResponsesPage } from './pages/ResponsesPage'
 import { PublicFormPage } from './pages/PublicFormPage'
+import { CollaborationsPage } from './pages/CollaborationsPage'
+import { CollaboratorWorkspacePage } from './pages/CollaboratorWorkspacePage'
 import { I18nProvider } from './context/I18nProvider'
 import { useTranslation } from './context/i18n-context'
 
@@ -43,6 +45,8 @@ function App() {
               <Route path="forms/:formId" element={<FormDetailPage />} />
               <Route path="forms/:formId/responses" element={<ResponsesRoute />} />
               <Route path="responses/:formId?" element={<ResponsesPage />} />
+              <Route path="collaborations" element={<CollaborationsPage />} />
+              <Route path="collaborations/:userId" element={<CollaboratorWorkspacePage />} />
               <Route path="profile" element={<ProfilePage />} />
             </Route>
           </Route>

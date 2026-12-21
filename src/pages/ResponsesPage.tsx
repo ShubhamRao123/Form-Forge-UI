@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { FileText, FolderClosed } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { getAllFolders, getAllForms } from '../api/forms'
+import { getCollaboratorWorkspace } from '../api/collaboration'
 import { useTranslation } from '../context/i18n-context'
 import type { Folder, FormRecord } from '../types'
 
@@ -11,6 +12,8 @@ const FormResponsesPage = lazy(() =>
 
 export function ResponsesPage() {
   const { formId } = useParams()
+  const [searchParams] = useSearchParams()
+  const ownerId = searchParams.get('ownerId') || undefined
   const { t } = useTranslation()
   const [folders, setFolders] = useState<Folder[]>([])
   const [forms, setForms] = useState<FormRecord[]>([])
@@ -19,8 +22,10 @@ export function ResponsesPage() {
 
   useEffect(() => {
     let active = true
-    Promise.all([getAllFolders(), getAllForms()])
-      .then(([nextFolders, nextForms]) => {
+    const workspacePromise = ownerId
+      ? getCollaboratorWorkspace(ownerId).then(({ folders: nextFolders, forms: nextForms }) => [nextFolders, nextForms] as const)
+      : Promise.all([getAllFolders(), getAllForms()])
+    workspacePromise.then(([nextFolders, nextForms]) => {
         if (active) {
           setFolders(nextFolders)
           setForms(nextForms)
@@ -34,7 +39,7 @@ export function ResponsesPage() {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [])
+  }, [ownerId])
 
   const formsByFolder = useMemo(() => {
     const grouped = new Map<string, FormRecord[]>()
@@ -64,7 +69,7 @@ export function ResponsesPage() {
       ) : (
         <div className="grid grid-cols-[minmax(210px,250px)_minmax(0,1fr)] items-start gap-5 max-[900px]:grid-cols-1">
           <aside className="min-w-0 rounded-xl border border-line bg-paper px-[14px] py-[18px] dark:border-[#303b35] dark:bg-[#1c2420]" aria-label={t('responses')}>
-            <h2 className="mb-[14px] text-[15px] text-ink dark:text-[#e5ece8]">{t('myFolders')}</h2>
+            <h2 className="mb-[14px] text-[15px] text-ink dark:text-[#e5ece8]">{ownerId ? t('sharedWorkspace') : t('myFolders')}</h2>
             {folders.map((folder) => {
               const folderForms = formsByFolder.get(folder._id) || []
               return (
@@ -76,7 +81,7 @@ export function ResponsesPage() {
                         <Link
                           className={`flex min-w-0 items-center gap-2 rounded-[7px] px-[7px] py-2 text-xs text-muted hover:bg-green-soft hover:text-green dark:text-[#a1ada6] dark:hover:bg-[#25392f] dark:hover:text-[#81b99b] ${form.formID === formId ? 'bg-green-soft text-green dark:bg-[#25392f] dark:text-[#81b99b]' : ''}`}
                           key={form._id}
-                          to={`/responses/${encodeURIComponent(form.formID)}`}
+                          to={`/responses/${encodeURIComponent(form.formID)}${ownerId ? `?ownerId=${encodeURIComponent(ownerId)}` : ''}`}
                         >
                           <FileText className="shrink-0" size={15} /><span className="overflow-hidden text-ellipsis whitespace-nowrap">{form.name}</span>
                         </Link>
@@ -94,7 +99,7 @@ export function ResponsesPage() {
                     <Link
                       className={`flex min-w-0 items-center gap-2 rounded-[7px] px-[7px] py-2 text-xs text-muted hover:bg-green-soft hover:text-green dark:text-[#a1ada6] dark:hover:bg-[#25392f] dark:hover:text-[#81b99b] ${form.formID === formId ? 'bg-green-soft text-green dark:bg-[#25392f] dark:text-[#81b99b]' : ''}`}
                       key={form._id}
-                      to={`/responses/${encodeURIComponent(form.formID)}`}
+                      to={`/responses/${encodeURIComponent(form.formID)}${ownerId ? `?ownerId=${encodeURIComponent(ownerId)}` : ''}`}
                     >
                       <FileText className="shrink-0" size={15} /><span className="overflow-hidden text-ellipsis whitespace-nowrap">{form.name}</span>
                     </Link>
@@ -110,7 +115,7 @@ export function ResponsesPage() {
           <div className="min-w-0">
             {formId ? (
               <Suspense fallback={<div className="flex min-h-[190px] items-center justify-center gap-[11px] text-[13px] text-[#829089]"><span className="size-[17px] animate-spin rounded-full border-2 border-[#dce6df] border-t-green" /> {t('responses')}</div>}>
-                <FormResponsesPage selectedFormId={formId} />
+                <FormResponsesPage selectedFormId={formId} ownerId={ownerId} />
               </Suspense>
             ) : (
               <div className="grid justify-items-center rounded-xl border border-dashed border-line px-6 py-[65px] text-center text-muted">

@@ -1,4 +1,4 @@
-import { FilePlus2, FolderClosed, LayoutDashboard, MessageSquareText, PanelLeftClose, PanelLeftOpen, UserRound } from 'lucide-react'
+import { FilePlus2, FolderClosed, LayoutDashboard, MessageSquareText, PanelLeftClose, PanelLeftOpen, UserRound, UsersRound } from 'lucide-react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../context/auth-context'
@@ -59,6 +59,9 @@ export function AppShell() {
           <NavLink to="/responses" className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center px-0 text-[0px]' : ''}`}>
             <MessageSquareText size={18} /> {t('responses')}
           </NavLink>
+          <NavLink to="/collaborations" className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center px-0 text-[0px]' : ''}`}>
+            <UsersRound size={18} /> {t('collaborations')}
+          </NavLink>
         </nav>
         <div className="mt-auto max-[800px]:w-full max-[620px]:hidden">
           <div className={`flex items-center gap-2 px-[10px] pb-[18px] pt-[14px] text-xs text-[#87918c] max-[800px]:hidden ${sidebarCollapsed ? 'hidden' : ''}`}>
@@ -77,7 +80,7 @@ export function AppShell() {
       </aside>
       <main className={`min-h-screen bg-canvas dark:bg-[#141a17] dark:text-[#e5ece8] max-[800px]:ml-[70px] max-[800px]:w-[calc(100%-70px)] max-[620px]:mb-[61px] max-[620px]:ml-0 max-[620px]:w-full ${sidebarCollapsed ? 'ml-[76px] w-[calc(100%-76px)]' : 'ml-[248px] w-[calc(100%-248px)]'}`}>
         <header className="sticky top-0 z-[3] flex h-[70px] items-center justify-between border-b border-[rgba(230,233,229,0.8)] bg-[rgba(247,248,246,0.9)] px-12 backdrop-blur-xl dark:border-[#303b35] dark:bg-[rgba(20,26,23,0.92)] max-[620px]:h-[59px] max-[620px]:px-[17px]">
-          <div className="flex items-center gap-[9px] text-xs text-[#9aa39f]"><span>{t('workspace')}</span><span className="text-[#c1c8c4]">/</span><strong className="font-semibold text-[#57625d] dark:text-[#e5ece8]">{location.pathname.startsWith('/profile') ? t('profile') : location.pathname.startsWith('/folders') ? t('folder') : location.pathname.startsWith('/forms') ? t('form') : location.pathname.startsWith('/responses') ? t('responses') : t('overview')}</strong></div>
+          <div className="flex items-center gap-[9px] text-xs text-[#9aa39f]"><span>{t('workspace')}</span><span className="text-[#c1c8c4]">/</span><strong className="font-semibold text-[#57625d] dark:text-[#e5ece8]">{location.pathname.startsWith('/profile') ? t('profile') : location.pathname.startsWith('/folders') ? t('folder') : location.pathname.startsWith('/forms') ? t('form') : location.pathname.startsWith('/responses') ? t('responses') : location.pathname.startsWith('/collaborations') ? t('collaborations') : t('overview')}</strong></div>
           <button className="inline-flex min-h-[38px] items-center justify-center gap-[9px] rounded-[9px] bg-green px-[13px] text-sm font-semibold text-white shadow-[0_3px_8px_rgba(38,91,76,0.14)] hover:-translate-y-px hover:bg-green-dark disabled:cursor-not-allowed disabled:opacity-60 max-[620px]:min-h-[35px] max-[620px]:px-[10px] max-[620px]:text-[11px]" onClick={() => setFormModalOpen(true)}>
             <FilePlus2 size={17} /> <span>{t('newForm')}</span>
           </button>

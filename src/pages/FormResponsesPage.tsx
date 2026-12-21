@@ -17,7 +17,7 @@ function answerMap(answers: FormAnswer[]) {
   return Object.fromEntries(answers.map((answer) => [answer.fieldID, answer.value]))
 }
 
-export function FormResponsesPage({ selectedFormId }: { selectedFormId?: string }) {
+export function FormResponsesPage({ selectedFormId, ownerId }: { selectedFormId?: string; ownerId?: string }) {
   const routeParams = useParams()
   const formId = selectedFormId ?? routeParams.formId ?? ''
   const { language, t } = useTranslation()
@@ -28,7 +28,7 @@ export function FormResponsesPage({ selectedFormId }: { selectedFormId?: string 
 
   useEffect(() => {
     let active = true
-    getFormSubmissions(formId)
+    getFormSubmissions(formId, ownerId)
       .then((result) => {
         if (active) {
           setForm(result.form)
@@ -43,7 +43,7 @@ export function FormResponsesPage({ selectedFormId }: { selectedFormId?: string 
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [formId])
+  }, [formId, ownerId, t])
 
   const fields = useMemo(
     () => form?.inputs.filter((input) => input.type !== 'Heading' && input.type !== 'Image') || [],
@@ -96,7 +96,7 @@ export function FormResponsesPage({ selectedFormId }: { selectedFormId?: string 
 
   return (
     <section>
-      <div className="mb-6 flex items-center gap-2.5 text-[11px] text-[#a0a9a4]"><Link className="inline-flex items-center gap-1.5 text-[#6f7b75] hover:text-green" to={`/forms/${form.formID}`}><ArrowLeft size={15} /> {t('backToForm')}</Link><span>/</span><span>{form.name}</span></div>
+      <div className="mb-6 flex items-center gap-2.5 text-[11px] text-[#a0a9a4]"><Link className="inline-flex items-center gap-1.5 text-[#6f7b75] hover:text-green" to={ownerId ? `/forms/${form.formID}?ownerId=${encodeURIComponent(ownerId)}` : `/forms/${form.formID}`}><ArrowLeft size={15} /> {t('backToForm')}</Link><span>/</span><span>{form.name}</span></div>
       <header className="my-6 flex items-start justify-between gap-5 max-[560px]:flex-col">
         <div><p className="text-[10px] font-bold tracking-[1.15px] text-[#6d8b7d]">{t('responseAnalytics')}</p><h1 className="my-[7px] text-[29px] tracking-[-0.7px] text-ink">{form.name}</h1><p className="text-sm text-muted">{form.description || t('responsesHint')}</p></div>
         <span className="grid min-w-[110px] rounded-[11px] border border-line bg-paper px-5 py-[15px] text-center dark:border-[#303b35] dark:bg-[#1c2420] max-[560px]:w-full max-[560px]:text-left"><strong className="text-2xl text-green dark:text-[#81b99b]">{submissions.length}</strong><small className="text-[11px] text-muted">{t('submissions')}</small></span>
