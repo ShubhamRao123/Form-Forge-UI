@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTranslation } from '../context/i18n-context'
 
 interface GoogleCredentialResponse {
   credential: string
@@ -37,15 +38,18 @@ interface GoogleSignInButtonProps {
 }
 
 export function GoogleSignInButton({ flow, onCredential, onError, disabled = false }: GoogleSignInButtonProps) {
+  const { t } = useTranslation()
   const mountRef = useRef<HTMLDivElement>(null)
   const credentialHandler = useRef(onCredential)
   const errorHandler = useRef(onError)
+  const loadErrorMessage = useRef(t('googleLoadFailed'))
   const unavailable = !import.meta.env.VITE_GOOGLE_CLIENT_ID
 
   useEffect(() => {
     credentialHandler.current = onCredential
     errorHandler.current = onError
-  }, [onCredential, onError])
+    loadErrorMessage.current = t('googleLoadFailed')
+  }, [onCredential, onError, t])
 
   useEffect(() => {
     const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID
@@ -105,7 +109,7 @@ export function GoogleSignInButton({ flow, onCredential, onError, disabled = fal
       renderGoogleButton()
     } else if (script) {
       script.addEventListener('load', renderGoogleButton)
-      script.addEventListener('error', () => errorHandler.current('Google sign-in could not be loaded.'))
+      script.addEventListener('error', () => errorHandler.current(loadErrorMessage.current))
     } else {
       script = document.createElement('script')
       script.src = 'https://accounts.google.com/gsi/client'
@@ -113,7 +117,7 @@ export function GoogleSignInButton({ flow, onCredential, onError, disabled = fal
       script.defer = true
       script.dataset.googleIdentity = 'true'
       script.addEventListener('load', renderGoogleButton)
-      script.addEventListener('error', () => errorHandler.current('Google sign-in could not be loaded.'))
+      script.addEventListener('error', () => errorHandler.current(loadErrorMessage.current))
       document.head.appendChild(script)
     }
 
@@ -124,7 +128,7 @@ export function GoogleSignInButton({ flow, onCredential, onError, disabled = fal
   }, [flow])
 
   if (unavailable) {
-    return <p className="google-unavailable">Google sign-in needs a client ID in your frontend environment.</p>
+    return <p className="google-unavailable">{t('googleNotConfigured')}</p>
   }
 
   return (

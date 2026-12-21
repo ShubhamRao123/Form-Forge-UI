@@ -201,5 +201,14 @@
   "formNamePlaceholder": "ಉದಾ. ಉತ್ಪನ್ನ ಪ್ರತಿಕ್ರಿಯೆ",
   "imageDescription": "ಚಿತ್ರದ ವಿವರಣೆ",
   "draftStatus": "ಕರಡು",
-  "archivedStatus": "ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ"
+  "archivedStatus": "ಆರ್ಕೈವ್ ಮಾಡಲಾಗಿದೆ",
+  "folder": "ಫೋಲ್ಡರ್",
+  "form": "ಫಾರ್ಮ್",
+  "expandSidebar": "ಸೈಡ್‌ಬಾರ್ ವಿಸ್ತರಿಸಿ",
+  "collapseSidebar": "ಸೈಡ್‌ಬಾರ್ ಕುಗ್ಗಿಸಿ",
+  "createFormInFolder": "ಈ ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಹೊಸ ಫಾರ್ಮ್ ಪ್ರಾರಂಭಿಸಿ.",
+  "createFormInWorkspace": "ನಿಮ್ಮ ಕಾರ್ಯಸ್ಥಳದಲ್ಲಿ ಫಾರ್ಮ್ ಪ್ರಾರಂಭಿಸಿ.",
+  "signInFailed": "ಸೈನ್ ಇನ್ ವಿಫಲವಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "signUpFailed": "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಚಿಸಲಾಗಲಿಲ್ಲ.",
+  "formCreateFailed": "ಫಾರ್ಮ್ ರಚಿಸಲಾಗಲಿಲ್ಲ."
 }

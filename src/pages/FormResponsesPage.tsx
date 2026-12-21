@@ -17,8 +17,9 @@ function answerMap(answers: FormAnswer[]) {
   return Object.fromEntries(answers.map((answer) => [answer.fieldID, answer.value]))
 }
 
-export function FormResponsesPage() {
-  const { formId = '' } = useParams()
+export function FormResponsesPage({ selectedFormId }: { selectedFormId?: string }) {
+  const routeParams = useParams()
+  const formId = selectedFormId ?? routeParams.formId ?? ''
   const { language, t } = useTranslation()
   const [form, setForm] = useState<FormRecord | null>(null)
   const [submissions, setSubmissions] = useState<FormSubmission[]>([])

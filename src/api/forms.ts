@@ -1,6 +1,21 @@
 import { apiRequest } from './client'
 import type { Folder, FormInput, FormRecord, FormSubmission } from '../types'
 
+const PAGE_SIZE = 100
+
+async function getAllPages<T>(path: string, collection: 'folders' | 'forms') {
+  const items: T[] = []
+  let skip = 0
+
+  while (true) {
+    const page = await apiRequest<Record<string, T[]>>(`${path}?limit=${PAGE_SIZE}&skip=${skip}`)
+    const pageItems = page[collection]
+    items.push(...pageItems)
+    if (pageItems.length < PAGE_SIZE) return items
+    skip += pageItems.length
+  }
+}
+
 export interface CreateFormInput {
   name: string
   description: string
@@ -16,6 +31,10 @@ export interface UpdateFormInput {
 
 export function getFolders() {
   return apiRequest<{ folders: Folder[] }>('/forms/folders').then(({ folders }) => folders)
+}
+
+export function getAllFolders() {
+  return getAllPages<Folder>('/forms/folders', 'folders')
 }
 
 export function getFolder(folderId: string) {
@@ -36,7 +55,7 @@ export function getUnfiledForms() {
 }
 
 export function getAllForms() {
-  return apiRequest<{ forms: FormRecord[] }>('/forms/all').then(({ forms }) => forms)
+  return getAllPages<FormRecord>('/forms/all', 'forms')
 }
 
 export function getFolderForms(folderId: string) {

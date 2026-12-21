@@ -4,14 +4,16 @@ import { useNavigate } from 'react-router-dom'
 import { getFolders, getUnfiledForms } from '../api/forms'
 import { CreateFolderModal } from '../components/CreateFolderModal'
 import { CreateFormModal } from '../components/CreateFormModal'
+import { useTranslation } from '../context/i18n-context'
 import type { Folder, FormRecord } from '../types'
 
-function formattedDate(date: string) {
-  return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(date))
+function formattedDate(date: string, language: string) {
+  return new Intl.DateTimeFormat(language, { month: 'short', day: 'numeric' }).format(new Date(date))
 }
 
 export function WorkspacePage() {
   const navigate = useNavigate()
+  const { language, t } = useTranslation()
   const [folders, setFolders] = useState<Folder[]>([])
   const [forms, setForms] = useState<FormRecord[]>([])
   const [loading, setLoading] = useState(true)
@@ -27,7 +29,7 @@ export function WorkspacePage() {
       setFolders(nextFolders)
       setForms(nextForms)
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Could not load your workspace.')
+      setError(reason instanceof Error ? reason.message : t('couldNotLoad'))
     } finally {
       setLoading(false)
     }
@@ -43,7 +45,7 @@ export function WorkspacePage() {
         }
       })
       .catch((reason: unknown) => {
-        if (active) setError(reason instanceof Error ? reason.message : 'Could not load your workspace.')
+        if (active) setError(reason instanceof Error ? reason.message : t('couldNotLoad'))
       })
       .finally(() => {
         if (active) setLoading(false)
@@ -55,11 +57,11 @@ export function WorkspacePage() {
     <>
       <section className="welcome-panel">
         <div className="welcome-copy">
-          <div className="page-eyebrow"><Sparkles size={14} /> YOUR CREATIVE SPACE</div>
-          <h1>A place for your<br /><span>best questions.</span></h1>
-          <p>Organize your work into folders, or start a form right away.</p>
+          <div className="page-eyebrow"><Sparkles size={14} /> {t('yourCreativeSpace')}</div>
+          <h1>{t('welcomeFirst')}<br /><span>{t('welcomeSecond')}</span></h1>
+          <p>{t('workspaceDescription')}</p>
           <button className="button button-primary welcome-action" onClick={() => setFormModalOpen(true)}>
-            <Plus size={17} /> Start a new form
+            <Plus size={17} /> {t('startNewForm')}
           </button>
         </div>
         <div className="welcome-art" aria-hidden="true">
@@ -71,15 +73,15 @@ export function WorkspacePage() {
         </div>
       </section>
 
-      {error && <div className="inline-error" role="alert">{error}<button className="button button-quiet" onClick={() => void loadWorkspace()}>Try again</button></div>}
+      {error && <div className="inline-error" role="alert">{error}<button className="button button-quiet" onClick={() => void loadWorkspace()}>{t('retry')}</button></div>}
       {loading ? (
-        <div className="section-loader"><span className="spinner" /> Loading your workspace</div>
+        <div className="section-loader"><span className="spinner" /> {t('loadingWorkspace')}</div>
       ) : (
         <>
           <section className="content-section" id="folders-section">
             <div className="section-heading">
-              <div><p className="section-kicker">STAY ORGANIZED</p><h2>Your folders <span className="count-pill">{folders.length}</span></h2></div>
-              <button className="button button-outline" onClick={() => setFolderModalOpen(true)}><FolderPlus size={16} /> New folder</button>
+              <div><p className="section-kicker">{t('stayOrganized')}</p><h2>{t('yourFolders')} <span className="count-pill">{folders.length}</span></h2></div>
+              <button className="button button-outline" onClick={() => setFolderModalOpen(true)}><FolderPlus size={16} /> {t('newFolder')}</button>
             </div>
             {folders.length ? (
               <div className="folder-grid">
@@ -87,24 +89,24 @@ export function WorkspacePage() {
                   <button className={`folder-card folder-tone-${index % 4}`} key={folder._id} onClick={() => navigate(`/folders/${folder._id}`)}>
                     <span className="folder-card-icon"><FolderClosed size={20} /></span>
                     <span className="folder-card-name">{folder.name}</span>
-                    <span className="folder-card-description">{folder.description || 'A space for related forms.'}</span>
-                    <span className="folder-card-bottom"><span>Updated {formattedDate(folder.updatedAt)}</span><ArrowRight size={16} /></span>
+                    <span className="folder-card-description">{folder.description || t('folderDescriptionFallback')}</span>
+                    <span className="folder-card-bottom"><span>{t('updatedPrefix')} {formattedDate(folder.updatedAt, language)}</span><ArrowRight size={16} /></span>
                   </button>
                 ))}
               </div>
             ) : (
               <div className="empty-panel">
                 <span className="empty-icon"><FolderClosed size={21} /></span>
-                <div><h3>No folders yet</h3><p>Create a folder to keep related forms together.</p></div>
-                <button className="button button-quiet" onClick={() => setFolderModalOpen(true)}>Create a folder <ArrowRight size={15} /></button>
+                <div><h3>{t('noFolders')}</h3><p>{t('createFolderHint')}</p></div>
+                <button className="button button-quiet" onClick={() => setFolderModalOpen(true)}>{t('createFolderAction')} <ArrowRight size={15} /></button>
               </div>
             )}
           </section>
 
           <section className="content-section unfiled-section">
             <div className="section-heading">
-              <div><p className="section-kicker">QUICK ACCESS</p><h2>Unfiled forms <span className="count-pill">{forms.length}</span></h2></div>
-              <button className="button button-quiet" onClick={() => setFormModalOpen(true)}>Create form <ArrowRight size={15} /></button>
+              <div><p className="section-kicker">{t('quickAccess')}</p><h2>{t('unfiledForms')} <span className="count-pill">{forms.length}</span></h2></div>
+              <button className="button button-quiet" onClick={() => setFormModalOpen(true)}>{t('createForm')} <ArrowRight size={15} /></button>
             </div>
             {forms.length ? (
               <div className="form-list">
@@ -112,8 +114,8 @@ export function WorkspacePage() {
                   <button className="form-row" key={form._id} onClick={() => navigate(`/forms/${form.formID}`)}>
                     <span className="form-row-icon"><FileText size={18} /></span>
                     <span className="form-row-copy"><strong>{form.name}</strong><small>{form.description || `${form.inputs.length} questions`}</small></span>
-                    <span className={`status-pill status-${form.status}`}>{form.status}</span>
-                    <span className="form-row-date">{formattedDate(form.updatedAt)}</span>
+                    <span className={`status-pill status-${form.status}`}>{form.status === 'draft' ? t('draftStatus') : form.status === 'published' ? t('published') : form.status === 'archived' ? t('archivedStatus') : form.status}</span>
+                    <span className="form-row-date">{formattedDate(form.updatedAt, language)}</span>
                     <ArrowRight size={16} className="form-row-arrow" />
                   </button>
                 ))}
@@ -121,8 +123,8 @@ export function WorkspacePage() {
             ) : (
               <div className="empty-panel empty-panel-small">
                 <span className="empty-icon"><FileText size={20} /></span>
-                <div><h3>Your forms will show up here</h3><p>Create one from scratch, with or without a folder.</p></div>
-                <button className="button button-quiet" onClick={() => setFormModalOpen(true)}><Plus size={15} /> New form</button>
+                <div><h3>{t('formsAppear')}</h3><p>{t('createFromScratch')}</p></div>
+                <button className="button button-quiet" onClick={() => setFormModalOpen(true)}><Plus size={15} /> {t('newForm')}</button>
               </div>
             )}
           </section>

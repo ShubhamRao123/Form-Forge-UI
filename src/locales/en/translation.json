@@ -201,5 +201,14 @@
   "formNamePlaceholder": "e.g. Product feedback",
   "imageDescription": "Image description",
   "draftStatus": "Draft",
-  "archivedStatus": "Archived"
+  "archivedStatus": "Archived",
+  "folder": "Folder",
+  "form": "Form",
+  "expandSidebar": "Expand sidebar",
+  "collapseSidebar": "Collapse sidebar",
+  "createFormInFolder": "Start a new form in this folder.",
+  "createFormInWorkspace": "Start a form in your workspace.",
+  "signInFailed": "Sign-in failed. Please try again.",
+  "signUpFailed": "Could not create your account.",
+  "formCreateFailed": "Could not create form."
 }

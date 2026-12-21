@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createFolder } from '../api/forms'
+import { useTranslation } from '../context/i18n-context'
 import { Modal } from './Modal'
 
 interface CreateFolderModalProps {
@@ -8,6 +9,7 @@ interface CreateFolderModalProps {
 }
 
 export function CreateFolderModal({ onClose, onCreated }: CreateFolderModalProps) {
+  const { t } = useTranslation()
   const [name, setName] = useState('')
   const [description, setDescription] = useState('')
   const [error, setError] = useState('')
@@ -21,25 +23,25 @@ export function CreateFolderModal({ onClose, onCreated }: CreateFolderModalProps
       await createFolder(name.trim(), description.trim())
       onCreated()
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Could not create folder.')
+      setError(reason instanceof Error ? reason.message : t('folderCreateFailed'))
     } finally {
       setSaving(false)
     }
   }
 
   return (
-    <Modal title="Create a folder" description="Keep related forms together." onClose={onClose}>
+    <Modal title={t('createFolderTitle')} description={t('createFolderDescription')} onClose={onClose}>
       <form className="modal-form" onSubmit={handleSubmit}>
-        <label className="field-label">Folder name
-          <input autoFocus required maxLength={120} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. Customer research" />
+        <label className="field-label">{t('folderName')}
+          <input autoFocus required maxLength={120} value={name} onChange={(event) => setName(event.target.value)} placeholder={t('folderNamePlaceholder')} />
         </label>
-        <label className="field-label">Description <span className="optional-label">Optional</span>
-          <textarea maxLength={500} rows={3} value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What are you organizing here?" />
+        <label className="field-label">{t('description')} <span className="optional-label">{t('optional')}</span>
+          <textarea maxLength={500} rows={3} value={description} onChange={(event) => setDescription(event.target.value)} placeholder={t('folderDescriptionPlaceholder')} />
         </label>
         {error && <p className="form-error" role="alert">{error}</p>}
         <div className="modal-actions">
-          <button type="button" className="button button-quiet" onClick={onClose}>Cancel</button>
-          <button type="submit" className="button button-primary" disabled={saving}>{saving ? 'Creating…' : 'Create folder'}</button>
+          <button type="button" className="button button-quiet" onClick={onClose}>{t('cancel')}</button>
+          <button type="submit" className="button button-primary" disabled={saving}>{saving ? t('creating') : t('createFolderSubmit')}</button>
         </div>
       </form>
     </Modal>

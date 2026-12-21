@@ -201,5 +201,14 @@
   "formNamePlaceholder": "ഉദാ. ഉൽപ്പന്ന പ്രതികരണം",
   "imageDescription": "ചിത്രത്തിന്റെ വിവരണം",
   "draftStatus": "ഡ്രാഫ്റ്റ്",
-  "archivedStatus": "ആർക്കൈവ് ചെയ്തത്"
+  "archivedStatus": "ആർക്കൈവ് ചെയ്തത്",
+  "folder": "ഫോൾഡർ",
+  "form": "ഫോം",
+  "expandSidebar": "സൈഡ്‌ബാർ വികസിപ്പിക്കുക",
+  "collapseSidebar": "സൈഡ്‌ബാർ ചുരുക്കുക",
+  "createFormInFolder": "ഈ ഫോൾഡറിൽ പുതിയ ഫോം ആരംഭിക്കുക.",
+  "createFormInWorkspace": "നിങ്ങളുടെ പ്രവർത്തനസ്ഥലത്ത് ഫോം ആരംഭിക്കുക.",
+  "signInFailed": "സൈൻ ഇൻ പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക.",
+  "signUpFailed": "നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കാനായില്ല.",
+  "formCreateFailed": "ഫോം സൃഷ്ടിക്കാനായില്ല."
 }

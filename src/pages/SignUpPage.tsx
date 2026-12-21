@@ -4,9 +4,11 @@ import { signup, signInWithGoogle } from '../api/auth'
 import { BrandMark } from '../components/BrandMark'
 import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { useAuth } from '../context/auth-context'
+import { useTranslation } from '../context/i18n-context'
 
 export function SignUpPage() {
   const { token, signIn } = useAuth()
+  const { t } = useTranslation()
   const navigate = useNavigate()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -25,7 +27,7 @@ export function SignUpPage() {
       signIn(response.token)
       navigate('/', { replace: true })
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Could not create your account.')
+      setError(reason instanceof Error ? reason.message : t('signUpFailed'))
     } finally {
       setBusy(false)
     }
@@ -40,42 +42,42 @@ export function SignUpPage() {
     <main className="auth-page">
       <div className="auth-topline">
         <Link to="/" className="auth-brand"><BrandMark /></Link>
-        <span>Already have an account? <Link to="/signin">Sign in</Link></span>
+        <span>{t('alreadyHaveAccount')} <Link to="/signin">{t('signInAction')}</Link></span>
       </div>
       <div className="auth-content">
         <div className="auth-card">
-          <div className="auth-eyebrow"><span className="eyebrow-line" /> A FRESH START</div>
-          <h1>Create your account</h1>
-          <p className="auth-subtitle">Build a workspace for your next great idea.</p>
+          <div className="auth-eyebrow"><span className="eyebrow-line" /> {t('freshStart')}</div>
+          <h1>{t('createYourAccount')}</h1>
+          <p className="auth-subtitle">{t('signupSubtitle')}</p>
           <GoogleSignInButton
             flow="signup"
             disabled={busy}
             onCredential={(credential) => void completeSignIn(() => signInWithGoogle(credential))}
             onError={setError}
           />
-          <div className="auth-divider"><span />or sign up with email<span /></div>
+          <div className="auth-divider"><span />{t('orSignupWithEmail')}<span /></div>
           <form className="auth-form" onSubmit={handleSubmit}>
-            <label className="field-label">Full name
-              <input autoComplete="name" required maxLength={120} value={name} onChange={(event) => setName(event.target.value)} placeholder="Your name" />
+            <label className="field-label">{t('fullName')}
+              <input autoComplete="name" required maxLength={120} value={name} onChange={(event) => setName(event.target.value)} placeholder={t('yourNamePlaceholder')} />
             </label>
-            <label className="field-label">Email address
+            <label className="field-label">{t('emailAddressLabel')}
               <input autoComplete="email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
             </label>
-            <label className="field-label">Phone number
-              <input autoComplete="tel" type="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="Your phone number" />
+            <label className="field-label">{t('phoneNumber')}
+              <input autoComplete="tel" type="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} placeholder={t('yourPhonePlaceholder')} />
             </label>
-            <label className="field-label">Password
-              <input autoComplete="new-password" type="password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" />
+            <label className="field-label">{t('passwordLabel')}
+              <input autoComplete="new-password" type="password" minLength={8} required value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t('passwordHint')} />
             </label>
             {error && <p className="form-error" role="alert">{error}</p>}
-            <button className="button button-primary auth-submit" type="submit" disabled={busy}>{busy ? 'Creating account…' : 'Create account'}</button>
+            <button className="button button-primary auth-submit" type="submit" disabled={busy}>{busy ? t('creating') : t('createAccount')}</button>
           </form>
-          <p className="auth-footnote">Your details stay private and are only used for your account.</p>
+          <p className="auth-footnote">{t('privacyNote')}</p>
         </div>
         <div className="auth-side-note">
           <span className="side-note-mark">✳</span>
-          <p>Bring your ideas<br />into focus.</p>
-          <span className="side-note-caption">Forms, thoughtfully put together.</span>
+          <p>{t('bringIdeas')}<br />{t('intoFocus')}</p>
+          <span className="side-note-caption">{t('formsThoughtfully')}</span>
         </div>
       </div>
     </main>
