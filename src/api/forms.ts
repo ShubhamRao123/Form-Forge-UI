@@ -1,0 +1,98 @@
+import { apiRequest } from './client'
+import type { Folder, FormInput, FormRecord, FormSubmission } from '../types'
+
+export interface CreateFormInput {
+  name: string
+  description: string
+  inputs: FormInput[]
+  status: 'draft'
+}
+
+export interface UpdateFormInput {
+  name: string
+  description: string
+  inputs: FormInput[]
+}
+
+export function getFolders() {
+  return apiRequest<{ folders: Folder[] }>('/forms/folders').then(({ folders }) => folders)
+}
+
+export function getFolder(folderId: string) {
+  return apiRequest<{ folder: Folder }>(`/forms/folders/${encodeURIComponent(folderId)}`).then(
+    ({ folder }) => folder,
+  )
+}
+
+export function createFolder(name: string, description: string) {
+  return apiRequest<{ folder: Folder }>('/forms/folders', {
+    method: 'POST',
+    body: JSON.stringify({ name, description }),
+  }).then(({ folder }) => folder)
+}
+
+export function getUnfiledForms() {
+  return apiRequest<{ forms: FormRecord[] }>('/forms').then(({ forms }) => forms)
+}
+
+export function getAllForms() {
+  return apiRequest<{ forms: FormRecord[] }>('/forms/all').then(({ forms }) => forms)
+}
+
+export function getFolderForms(folderId: string) {
+  return apiRequest<{ forms: FormRecord[] }>(
+    `/forms/folders/${encodeURIComponent(folderId)}/forms`,
+  ).then(({ forms }) => forms)
+}
+
+export function createForm(input: CreateFormInput, folderId?: string) {
+  const path = folderId
+    ? `/forms/folders/${encodeURIComponent(folderId)}/forms`
+    : '/forms'
+  return apiRequest<{ form: FormRecord }>(path, {
+    method: 'POST',
+    body: JSON.stringify(input),
+  }).then(({ form }) => form)
+}
+
+export function getForm(formId: string) {
+  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}`).then(
+    ({ form }) => form,
+  )
+}
+
+export function updateForm(formId: string, input: UpdateFormInput) {
+  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}`, {
+    method: 'PUT',
+    body: JSON.stringify(input),
+  }).then(({ form }) => form)
+}
+
+export function publishForm(formId: string) {
+  return apiRequest<{ form: FormRecord }>(`/forms/${encodeURIComponent(formId)}/publish`, {
+    method: 'POST',
+  }).then(({ form }) => form)
+}
+
+export function getPublishedForm(shareToken: string) {
+  return apiRequest<{ form: FormRecord }>(`/forms/public/${encodeURIComponent(shareToken)}`, {
+    authenticated: false,
+  }).then(({ form }) => form)
+}
+
+export function submitForm(shareToken: string, answers: Record<string, string | boolean>) {
+  return apiRequest<{ submission: Pick<FormSubmission, '_id' | 'createdAt'> }>(
+    `/forms/public/${encodeURIComponent(shareToken)}/submissions`,
+    {
+      method: 'POST',
+      authenticated: false,
+      body: JSON.stringify({ answers }),
+    },
+  ).then(({ submission }) => submission)
+}
+
+export function getFormSubmissions(formId: string) {
+  return apiRequest<{ form: FormRecord; submissions: FormSubmission[] }>(
+    `/forms/${encodeURIComponent(formId)}/submissions`,
+  )
+}

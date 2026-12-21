@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Open Sans', sans-serif;
+  color: #242c2a;
+  background: #f7f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --ink: #242c2a;
+  --muted: #78817e;
+  --line: #e6e9e5;
+  --paper: #fff;
+  --canvas: #f7f8f6;
+  --green: #265b4c;
+  --green-dark: #1b483b;
+  --green-soft: #eaf3ef;
+  --coral: #e59578;
+  --shadow: 0 16px 48px rgba(34, 52, 45, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body,
+body * {
+  font-family: 'Open Sans', sans-serif !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.64;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: #174437;
+  background: #d3ebe1;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(38, 91, 76, 0.28);
+  outline-offset: 2px;
+}
+
+#root {
+  min-height: 100vh;
+}
