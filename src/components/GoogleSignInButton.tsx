@@ -128,13 +128,13 @@ export function GoogleSignInButton({ flow, onCredential, onError, disabled = fal
   }, [flow])
 
   if (unavailable) {
-    return <p className="google-unavailable">{t('googleNotConfigured')}</p>
+    return <p className="m-0 rounded-lg border border-[#e8ece8] bg-[#fafbfa] px-[14px] py-3 text-center text-[10px] text-[#8a948e] dark:border-line dark:bg-paper">{t('googleNotConfigured')}</p>
   }
 
   return (
-    <div className="google-button-wrap" aria-disabled={disabled}>
+    <div className="flex min-h-[44px] items-center justify-center overflow-hidden rounded-[22px] bg-transparent" aria-disabled={disabled}>
       <div
-        className={`google-button${disabled ? ' is-disabled' : ''}`}
+        className="flex min-h-[44px] w-full items-center justify-center overflow-hidden rounded-[22px] [&_iframe]:max-w-full [&_iframe]:rounded-[22px]"
         ref={mountRef}
         style={disabled ? { pointerEvents: 'none', opacity: 0.6 } : undefined}
       />

@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import './App.css'
 import { AuthProvider } from './context/AuthContext'
 import { AppShell } from './components/AppShell'
 import { ProtectedRoute } from './components/ProtectedRoute'
@@ -22,7 +21,7 @@ const FormResponsesPage = lazy(() =>
 function ResponsesRoute() {
   const { t } = useTranslation()
   return (
-    <Suspense fallback={<div className="section-loader"><span className="spinner" /> {t('responses')}</div>}>
+    <Suspense fallback={<div className="flex min-h-[190px] items-center justify-center gap-[11px] text-[13px] text-[#829089]"><span className="size-[17px] animate-spin rounded-full border-2 border-[#dce6df] border-t-green" /> {t('responses')}</div>}>
       <FormResponsesPage />
     </Suspense>
   )
