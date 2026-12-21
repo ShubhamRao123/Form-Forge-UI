@@ -1,9 +1,12 @@
-import { ArrowRight, FileText, FolderClosed, FolderPlus, Plus, Sparkles } from 'lucide-react'
+import { ArrowRight, FileText, FolderClosed, FolderPlus, Plus, Sparkles, UsersRound } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { getFolders, getUnfiledForms } from '../api/forms'
+import { getCollaborations } from '../api/collaboration'
+import type { CollaborationRequestRecord } from '../api/collaboration'
 import { CreateFolderModal } from '../components/CreateFolderModal'
 import { CreateFormModal } from '../components/CreateFormModal'
+import { useAuth } from '../context/auth-context'
 import { useTranslation } from '../context/i18n-context'
 import type { Folder, FormRecord } from '../types'
 
@@ -13,6 +16,7 @@ function formattedDate(date: string, language: string) {
 
 export function WorkspacePage() {
   const navigate = useNavigate()
+  const { user } = useAuth()
   const { language, t } = useTranslation()
   const [folders, setFolders] = useState<Folder[]>([])
   const [forms, setForms] = useState<FormRecord[]>([])
@@ -20,6 +24,8 @@ export function WorkspacePage() {
   const [error, setError] = useState('')
   const [folderModalOpen, setFolderModalOpen] = useState(false)
   const [formModalOpen, setFormModalOpen] = useState(false)
+  const [collaborations, setCollaborations] = useState<CollaborationRequestRecord[]>([])
+  const [collaborationError, setCollaborationError] = useState('')
 
   async function loadWorkspace() {
     setError('')
@@ -51,7 +57,23 @@ export function WorkspacePage() {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [])
+  }, [t])
+
+  useEffect(() => {
+    let active = true
+    getCollaborations()
+      .then((connections) => {
+        if (active) setCollaborations(connections)
+      })
+      .catch((reason: unknown) => {
+        if (active) setCollaborationError(reason instanceof Error ? reason.message : t('couldNotLoad'))
+      })
+    return () => { active = false }
+  }, [t])
+
+  function collaboratorFor(connection: CollaborationRequestRecord) {
+    return connection.from.email === user?.email ? connection.to : connection.from
+  }
 
   return (
     <>
@@ -73,6 +95,26 @@ export function WorkspacePage() {
           <span className="absolute right-[7%] top-[43px] text-[25px] text-[#d88d70] max-[620px]:top-[17px]">✳</span>
           <span className="absolute bottom-[42px] right-[75%] text-[21px] text-[#90b4a1]">✦</span>
         </div>
+      </section>
+
+      <section className="mt-5 rounded-xl border border-line bg-paper px-5 py-4 dark:border-[#303b35] dark:bg-[#1c2420]">
+        <div className="flex items-center justify-between gap-4 max-[560px]:items-start">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-[11px] bg-green-soft text-green"><UsersRound size={19} /></span>
+            <div><h2 className="text-sm font-semibold text-ink">{t('connectedWorkspaces')}</h2><p className="mt-1 text-xs text-muted">{t('collaborationIntro')}</p></div>
+          </div>
+          <Link className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg bg-green-soft px-3 text-xs font-semibold text-green hover:bg-[#dcece4] dark:hover:bg-[#30483a]" to="/collaborations">{t('collaborations')} <ArrowRight size={14} /></Link>
+        </div>
+        {collaborationError && <p className="mt-3 text-xs text-[#954c43]" role="alert">{collaborationError}</p>}
+        {collaborations.length > 0 && <div className="mt-4 grid grid-cols-2 gap-2 max-[620px]:grid-cols-1">
+          {collaborations.map((connection) => {
+            const collaborator = collaboratorFor(connection)
+            return <Link className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-line px-3 py-2.5 hover:border-[#c9d8cf] hover:bg-canvas" key={connection._id} to={`/collaborations/${collaborator._id}`}>
+              <span className="min-w-0"><strong className="block overflow-hidden text-ellipsis whitespace-nowrap text-xs font-semibold text-ink">{collaborator.name}</strong><small className="mt-0.5 block overflow-hidden text-ellipsis whitespace-nowrap text-[10px] text-muted">{collaborator.email}</small></span>
+              <ArrowRight size={15} className="shrink-0 text-green" />
+            </Link>
+          })}
+        </div>}
       </section>
 
       {error && <div className="flex items-center justify-between gap-[14px] rounded-[9px] border border-[#f0d7d1] bg-[#fff8f6] p-3.5 text-xs text-[#954c43]" role="alert">{error}<button className="rounded px-2 py-1 text-[11px] text-[#954c43] hover:bg-[#fbeeea]" onClick={() => void loadWorkspace()}>{t('retry')}</button></div>}

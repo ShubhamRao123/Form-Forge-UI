@@ -12,7 +12,7 @@ export const supportedLanguages = ['en', 'hi', 'kn', 'ta', 'ml', 'te', 'bn', 'mr
 export type Language = typeof supportedLanguages[number]
 export type TranslationKey = keyof typeof en
 
-export const translations: Record<Language, typeof en> = { en, hi, kn, ta, ml, te, bn, mr, gu }
+export const translations: Record<Language, Partial<typeof en>> = { en, hi, kn, ta, ml, te, bn, mr, gu }
 const languageSet: ReadonlySet<string> = new Set(supportedLanguages)
 
 export const languageNames: Record<Language, string> = {

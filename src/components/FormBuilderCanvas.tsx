@@ -9,6 +9,7 @@ import type { FormInput, FormRecord } from '../types'
 interface FormBuilderCanvasProps {
   form: FormRecord
   onSaved: (form: FormRecord) => void
+  ownerId?: string
 }
 
 interface CanvasItem extends FormInput {
@@ -54,7 +55,7 @@ function previewFor(item: CanvasItem, t: ReturnType<typeof useTranslation>['t'])
   return <div className="mt-[9px] flex min-h-[39px] items-center justify-between rounded-[7px] border border-line bg-paper px-[11px] text-xs text-[#a1aaa4]">{item.placeholder || (item.inputType === 'email' ? 'you@example.com' : t('shortAnswer'))}</div>
 }
 
-export function FormBuilderCanvas({ form, onSaved }: FormBuilderCanvasProps) {
+export function FormBuilderCanvas({ form, onSaved, ownerId }: FormBuilderCanvasProps) {
   const { t } = useTranslation()
   const [name, setName] = useState(form.name)
   const [description, setDescription] = useState(form.description)
@@ -113,7 +114,7 @@ export function FormBuilderCanvas({ form, onSaved }: FormBuilderCanvasProps) {
         name: name.trim(),
         description: description.trim(),
         inputs,
-      })
+      }, ownerId)
       onSaved(savedForm)
       setDirty(false)
       setNotice(t('savedNotice'))
@@ -129,7 +130,7 @@ export function FormBuilderCanvas({ form, onSaved }: FormBuilderCanvasProps) {
     setError('')
     setNotice('')
     try {
-      const published = await publishForm(form.formID)
+      const published = await publishForm(form.formID, ownerId)
       onSaved(published)
       setNotice(t('published'))
     } catch (reason) {
