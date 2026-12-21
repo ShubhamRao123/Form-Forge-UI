@@ -1,4 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Open Sans', sans-serif;
+  --font-heading: Manrope, 'DM Sans', sans-serif;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-paper: var(--paper);
+  --color-canvas: var(--canvas);
+  --color-green: var(--green);
+  --color-green-dark: var(--green-dark);
+  --color-green-soft: var(--green-soft);
+  --color-coral: #e59578;
+}
+
+@custom-variant dark (&:where(html[data-theme='dark'], html[data-theme='dark'] *));
 
 :root {
   font-family: 'Open Sans', sans-serif;
@@ -72,4 +89,19 @@ a {
 
 #root {
   min-height: 100vh;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --ink: #e5ece8;
+  --muted: #a1ada6;
+  --line: #303b35;
+  --paper: #1c2420;
+  --canvas: #141a17;
+  --green: #81b99b;
+  --green-dark: #6ca88a;
+  --green-soft: #25392f;
+  --shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+  color: var(--ink);
+  background: var(--canvas);
 }

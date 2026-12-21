@@ -49,62 +49,62 @@ export function ProfilePage() {
 
   return (
     <>
-      <div className="page-back"><Link to="/"><ArrowLeft size={15} /> {t('workspace')}</Link><span>/</span><span>{t('profile')}</span></div>
-      <section className="profile-page">
-        <div className="page-heading-block"><p className="page-eyebrow">{t('personalInfo')}</p><h1>{t('profile')}</h1><p>{t('profileIntro')}</p></div>
-        {profileError && <div className="inline-error" role="alert">{t('profileLoadFailed')} {profileError}</div>}
-        <div className="profile-card">
-          <div className="profile-card-heading"><div className="profile-avatar">{initials}</div><div><h2>{user?.name || t('profile')}</h2><p>{user?.email || t('profileInfoUnavailable')}</p></div><span className="account-badge"><span /> {t('accountActive')}</span></div>
-          <div className="profile-divider" />
-          <div className="profile-details">
-            <div className="profile-detail"><span className="profile-detail-icon"><UserRound size={17} /></span><div><small>{t('fullName')}</small><strong>{user?.name || t('notAvailable')}</strong></div></div>
-            <div className="profile-detail"><span className="profile-detail-icon"><Mail size={17} /></span><div><small>{t('email')}</small><strong>{user?.email || t('notAvailable')}</strong></div></div>
-            <div className="profile-detail"><span className="profile-detail-icon"><Phone size={17} /></span><div><small>{t('phoneNumber')}</small><strong>{user?.phone || t('notProvided')}</strong></div></div>
+      <div className="mb-6 flex items-center gap-2.5 text-[11px] text-[#a0a9a4]"><Link className="inline-flex items-center gap-1.5 text-[#6f7b75] hover:text-green" to="/"><ArrowLeft size={15} /> {t('workspace')}</Link><span>/</span><span>{t('profile')}</span></div>
+      <section className="mx-auto mt-3 max-w-[760px]">
+        <div className="mb-6"><p className="mb-2 text-[10px] font-bold tracking-[1.15px] text-[#6d8b7d]">{t('personalInfo')}</p><h1 className="m-0 font-heading text-[32px] font-bold tracking-[-1.6px] text-[#26332e] dark:text-ink">{t('profile')}</h1><p className="mt-2 text-sm text-[#828c86]">{t('profileIntro')}</p></div>
+        {profileError && <div className="my-3 flex items-center gap-[14px] rounded-[9px] border border-[#f0d7d1] bg-[#fff8f6] p-3.5 text-xs text-[#954c43]" role="alert">{t('profileLoadFailed')} {profileError}</div>}
+        <div className="rounded-[13px] border border-line bg-white px-6 pb-[18px] pt-[23px] dark:border-[#303b35] dark:bg-[#1c2420]">
+          <div className="flex items-center gap-[14px]"><div className="grid size-[53px] shrink-0 place-items-center rounded-full bg-[#dcece4] text-[15px] font-bold text-green dark:bg-[#30483a] dark:text-[#c1e0cf]">{initials}</div><div><h2 className="mb-1 m-0 text-lg text-[#3a453f] dark:text-[#e5ece8]">{user?.name || t('profile')}</h2><p className="m-0 text-[13px] text-[#8b948f] dark:text-[#a1ada6]">{user?.email || t('profileInfoUnavailable')}</p></div><span className="ml-auto inline-flex items-center gap-[7px] text-xs text-[#728078]"><span className="size-1.5 rounded-full bg-[#6da78f]" /> {t('accountActive')}</span></div>
+          <div className="my-[21px] h-px bg-[#edf0ed] dark:bg-line" />
+          <div className="grid grid-cols-3 gap-[14px] pt-[14px] max-[620px]:grid-cols-1">
+            <div className="flex min-w-0 items-start gap-[9px]"><span className="grid size-[30px] shrink-0 place-items-center rounded-lg bg-[#f1f4f0] text-[#74857b] dark:bg-[#2a3930]"><UserRound size={17} /></span><div className="grid min-w-0 gap-[5px] pt-px"><small className="text-[11px] text-[#9aa39e]">{t('fullName')}</small><strong className="break-words text-[13px] font-semibold text-[#536057] dark:text-ink">{user?.name || t('notAvailable')}</strong></div></div>
+            <div className="flex min-w-0 items-start gap-[9px]"><span className="grid size-[30px] shrink-0 place-items-center rounded-lg bg-[#f1f4f0] text-[#74857b] dark:bg-[#2a3930]"><Mail size={17} /></span><div className="grid min-w-0 gap-[5px] pt-px"><small className="text-[11px] text-[#9aa39e]">{t('email')}</small><strong className="break-words text-[13px] font-semibold text-[#536057] dark:text-ink">{user?.email || t('notAvailable')}</strong></div></div>
+            <div className="flex min-w-0 items-start gap-[9px]"><span className="grid size-[30px] shrink-0 place-items-center rounded-lg bg-[#f1f4f0] text-[#74857b] dark:bg-[#2a3930]"><Phone size={17} /></span><div className="grid min-w-0 gap-[5px] pt-px"><small className="text-[11px] text-[#9aa39e]">{t('phoneNumber')}</small><strong className="break-words text-[13px] font-semibold text-[#536057] dark:text-ink">{user?.phone || t('notProvided')}</strong></div></div>
           </div>
         </div>
-        <section className="profile-appearance" aria-labelledby="appearance-heading">
-          <div className="appearance-copy">
-            <span className="appearance-icon">{theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}</span>
+        <section className="mt-[14px] flex items-center justify-between gap-[18px] rounded-xl border border-line bg-paper px-[22px] py-[19px] dark:border-[#303b35] dark:bg-[#1c2420] max-[700px]:p-4 max-[420px]:items-start max-[420px]:flex-col" aria-labelledby="appearance-heading">
+          <div className="flex items-center gap-3">
+            <span className="grid size-[39px] shrink-0 place-items-center rounded-[10px] bg-green-soft text-green">{theme === 'dark' ? <Moon size={18} /> : <Sun size={18} />}</span>
             <div>
-              <p className="section-kicker">{t('preferences')}</p>
-              <h2 id="appearance-heading">{t('appearance')}</h2>
-              <p>{t('appearanceIntro')}</p>
+              <p className="mb-[3px] text-[9px] font-bold tracking-[1px] text-[#9aa39f]">{t('preferences')}</p>
+              <h2 className="m-0 text-[15px] text-[#242c2a] dark:text-[#e5ece8]" id="appearance-heading">{t('appearance')}</h2>
+              <p className="mt-1 text-xs text-muted">{t('appearanceIntro')}</p>
             </div>
           </div>
-          <div className="appearance-control">
+          <div className="flex items-center gap-3 whitespace-nowrap text-xs text-muted max-[420px]:w-full max-[420px]:justify-between max-[420px]:pl-[51px]">
             <span>{theme === 'dark' ? t('darkMode') : t('lightMode')}</span>
             <button
               type="button"
-              className="appearance-switch"
+              className={`relative h-6 w-[42px] rounded-[20px] border-0 p-[3px] transition-colors ${theme === 'dark' ? 'bg-green' : 'bg-[#cbd2cd]'}`}
               role="switch"
               aria-checked={theme === 'dark'}
               aria-label={t('darkMode')}
               onClick={handleThemeChange}
             >
-              <span />
+              <span className={`block size-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.16)] transition-transform ${theme === 'dark' ? 'translate-x-[18px]' : ''}`} />
             </button>
           </div>
         </section>
-        <section className="profile-appearance profile-language" aria-labelledby="language-heading">
-          <div className="appearance-copy">
-            <span className="appearance-icon"><span aria-hidden="true">文</span></span>
-            <div><p className="section-kicker">{t('preferences')}</p><h2 id="language-heading">{t('language')}</h2><p>{t('chooseLanguage')}</p></div>
+        <section className="mt-[14px] grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[18px] rounded-xl border border-line bg-paper px-[22px] py-[19px] dark:border-[#303b35] dark:bg-[#1c2420] max-[700px]:p-4 max-[560px]:grid-cols-1 max-[420px]:items-start" aria-labelledby="language-heading">
+          <div className="flex items-center gap-3">
+            <span className="grid size-[39px] shrink-0 place-items-center rounded-[10px] bg-green-soft text-green"><span aria-hidden="true">文</span></span>
+            <div><p className="mb-[3px] text-[9px] font-bold tracking-[1px] text-[#9aa39f]">{t('preferences')}</p><h2 className="m-0 text-[15px] text-[#242c2a] dark:text-[#e5ece8]" id="language-heading">{t('language')}</h2><p className="mt-1 text-xs text-muted">{t('chooseLanguage')}</p></div>
           </div>
-          <label className="language-control">
+          <label className="flex items-center gap-2.5 max-[560px]:w-full">
             <span className="sr-only">{t('chooseLanguage')}</span>
-            <select value={language} disabled={languageSaving} onChange={(event) => {
+            <select className="h-[42px] min-w-[180px] rounded-lg border border-line bg-paper px-3 text-ink max-[560px]:w-full dark:border-[#303b35] dark:bg-[#171e1a] dark:text-[#e5ece8]" value={language} disabled={languageSaving} onChange={(event) => {
               const nextLanguage = event.target.value
               if (isSupportedLanguage(nextLanguage)) void handleLanguageChange(nextLanguage)
             }}>
               {Object.entries(languageNames).map(([code, name]) => <option key={code} value={code}>{name}</option>)}
             </select>
-            {languageSaving && <small>{t('saving')}</small>}
+            {languageSaving && <small className="text-muted">{t('saving')}</small>}
           </label>
-          {languageError && <p className="form-error language-error" role="alert">{languageError}</p>}
+          {languageError && <p className="col-span-full m-0 text-[11px] text-[#a34f45]" role="alert">{languageError}</p>}
         </section>
-        <div className="profile-signout">
-          <div><h3>{t('signOutHeading')}</h3><p>{t('signOutDescription')}</p></div>
-          <button className="button button-danger-outline" onClick={handleSignOut}><LogOut size={16} /> {t('signOut')}</button>
+        <div className="mt-[17px] flex items-center justify-between gap-4 rounded-xl border border-line bg-white px-5 py-[17px] dark:border-[#303b35] dark:bg-[#1c2420] max-[620px]:items-start max-[620px]:flex-col">
+          <div><h3 className="mb-1 text-sm font-semibold text-[#47524c] dark:text-[#e5ece8]">{t('signOutHeading')}</h3><p className="text-xs text-[#919a95] dark:text-[#a1ada6]">{t('signOutDescription')}</p></div>
+          <button className="inline-flex min-h-[35px] items-center justify-center gap-[9px] rounded-[9px] border border-[#efd7d3] bg-white px-4 text-[13px] font-semibold text-[#a64c43] hover:border-[#b42318] hover:bg-[#b42318] hover:text-white dark:border-line dark:bg-paper" onClick={handleSignOut}><LogOut size={16} /> {t('signOut')}</button>
         </div>
       </section>
     </>

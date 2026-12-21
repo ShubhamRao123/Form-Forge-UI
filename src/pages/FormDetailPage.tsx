@@ -32,14 +32,14 @@ export function FormDetailPage() {
     return () => { active = false }
   }, [formId])
 
-  if (loading) return <div className="section-loader"><span className="spinner" /> {t('loadingForm')}</div>
+  if (loading) return <div className="flex min-h-[190px] items-center justify-center gap-[11px] text-[13px] text-[#829089]"><span className="size-[17px] animate-spin rounded-full border-2 border-[#dce6df] border-t-green" /> {t('loadingForm')}</div>
   if (error || !form) {
-    return <div className="error-state"><p className="page-eyebrow">{t('formUnavailable')}</p><h1>{t('formUnavailable')}</h1><p>{error || t('notAvailable')}</p><Link className="button button-outline" to="/">{t('backToWorkspace')}</Link></div>
+    return <div className="grid max-w-[520px] justify-items-start gap-[13px] pt-[75px]"><p className="m-0 text-[10px] font-bold tracking-[1.15px] text-[#6d8b7d]">{t('formUnavailable')}</p><h1 className="m-0 font-heading text-[30px] font-bold tracking-[-1.6px] text-[#26332e] dark:text-ink">{t('formUnavailable')}</h1><p className="mb-[5px] text-[13px] text-muted">{error || t('notAvailable')}</p><Link className="inline-flex min-h-[42px] items-center justify-center gap-[9px] rounded-[9px] border border-line bg-paper px-4 text-sm font-semibold text-ink hover:border-[#b7c8c0] hover:bg-[#fbfcfb] dark:hover:bg-[#28332d]" to="/">{t('backToWorkspace')}</Link></div>
   }
 
   return (
     <>
-      <div className="page-back"><Link to={form.folderID ? `/folders/${form.folderID}` : '/'}><ArrowLeft size={15} /> {form.folderID ? t('backToFolder') : t('workspace')}</Link><span>/</span><span>{form.name}</span></div>
+      <div className="mb-6 flex items-center gap-2.5 text-[11px] text-[#a0a9a4]"><Link className="inline-flex items-center gap-1.5 text-[#6f7b75] hover:text-green" to={form.folderID ? `/folders/${form.folderID}` : '/'}><ArrowLeft size={15} /> {form.folderID ? t('backToFolder') : t('workspace')}</Link><span>/</span><span>{form.name}</span></div>
       <FormBuilderCanvas form={form} onSaved={setForm} />
     </>
   )

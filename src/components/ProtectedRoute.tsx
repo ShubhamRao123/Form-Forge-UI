@@ -6,7 +6,7 @@ export function ProtectedRoute() {
   const { token, loading } = useAuth()
   const { t } = useTranslation()
   if (loading) {
-    return <div className="screen-loader"><span className="spinner" /> {t('loadingWorkspace')}</div>
+    return <div className="flex min-h-screen items-center justify-center gap-[11px] text-[13px] text-[#829089]"><span className="size-[17px] animate-spin rounded-full border-2 border-[#dce6df] border-t-green" /> {t('loadingWorkspace')}</div>
   }
   if (!token) return <Navigate to="/signin" replace />
   return <Outlet />
