@@ -1240,6 +1240,12 @@
   font-size: 13px;
 }
 
+.profile-signout .button-danger-outline:hover:not(:disabled) {
+  border-color: #b42318;
+  color: #fff;
+  background: #b42318;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1539,9 +1545,16 @@
 .google-button {
   display: flex;
   justify-content: center;
-  min-height: 40px;
+  align-items: center;
+  min-height: 44px;
   overflow: hidden;
   border-radius: 22px;
+  background: transparent;
+}
+
+.google-button iframe {
+  max-width: 100%;
+  border-radius: 22px !important;
 }
 
 .google-button iframe {

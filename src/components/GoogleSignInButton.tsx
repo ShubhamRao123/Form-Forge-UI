@@ -5,8 +5,22 @@ interface GoogleCredentialResponse {
 }
 
 interface GoogleIdApi {
-  initialize: (options: { client_id: string; callback: (response: GoogleCredentialResponse) => void }) => void
-  renderButton: (element: HTMLElement, options: { theme: string; size: string; shape: string; width: number }) => void
+  initialize: (options: {
+    client_id: string
+    callback: (response: GoogleCredentialResponse) => void
+    ux_mode?: 'popup' | 'redirect'
+  }) => void
+  renderButton: (
+    element: HTMLElement,
+    options: {
+      theme: 'outline' | 'filled_black'
+      size: string
+      shape: string
+      text: 'signin_with' | 'signup_with'
+      width: number
+      logo_alignment?: 'left' | 'center'
+    },
+  ) => void
 }
 
 declare global {
@@ -16,12 +30,13 @@ declare global {
 }
 
 interface GoogleSignInButtonProps {
+  flow: 'signin' | 'signup'
   onCredential: (credential: string) => void
   onError: (message: string) => void
   disabled?: boolean
 }
 
-export function GoogleSignInButton({ onCredential, onError, disabled = false }: GoogleSignInButtonProps) {
+export function GoogleSignInButton({ flow, onCredential, onError, disabled = false }: GoogleSignInButtonProps) {
   const mountRef = useRef<HTMLDivElement>(null)
   const credentialHandler = useRef(onCredential)
   const errorHandler = useRef(onError)
@@ -42,14 +57,48 @@ export function GoogleSignInButton({ onCredential, onError, disabled = false }: 
       window.google.accounts.id.initialize({
         client_id: clientId,
         callback: (response) => credentialHandler.current(response.credential),
+        ux_mode: 'popup',
+        // don't call renderButton at all
       })
+      const isDark = () => {
+        const el = document.documentElement
+        if (
+          el.dataset.theme === 'light' ||
+          el.classList.contains('light') ||
+          document.body.classList.contains('light')
+        ) {
+          return false
+        }
+        if (
+          el.dataset.theme === 'dark' ||
+          el.classList.contains('dark') ||
+          document.body.classList.contains('dark')
+        ) {
+          return true
+        }
+        return window.matchMedia('(prefers-color-scheme: dark)').matches
+      }
+
+      mountRef.current.innerHTML = ''
       window.google.accounts.id.renderButton(mountRef.current, {
-        theme: 'outline',
-        size: 'large',
-        shape: 'pill',
-        width: Math.max(220, Math.min(380, mountRef.current.clientWidth)),
-      })
+      theme: isDark() ? 'filled_black' : 'outline',
+      size: 'large',
+      shape: 'pill',
+      text: flow === 'signup' ? 'signup_with' : 'signin_with',
+      width: Math.max(220, Math.min(380, mountRef.current.clientWidth)),
+      logo_alignment: 'center',
+    })
     }
+
+    const themeObserver = new MutationObserver(renderGoogleButton)
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'class'],
+    })
+    themeObserver.observe(document.body, {
+      attributes: true,
+      attributeFilter: ['class'],
+    })
 
     let script = document.querySelector<HTMLScriptElement>('script[data-google-identity]')
     if (window.google) {
@@ -70,12 +119,21 @@ export function GoogleSignInButton({ onCredential, onError, disabled = false }: 
 
     return () => {
       active = false
+      themeObserver.disconnect()
     }
-  }, [])
+  }, [flow])
 
   if (unavailable) {
     return <p className="google-unavailable">Google sign-in needs a client ID in your frontend environment.</p>
   }
 
-  return <div className={`google-button${disabled ? ' is-disabled' : ''}`} ref={mountRef} aria-disabled={disabled} />
+  return (
+    <div className="google-button-wrap" aria-disabled={disabled}>
+      <div
+        className={`google-button${disabled ? ' is-disabled' : ''}`}
+        ref={mountRef}
+        style={disabled ? { pointerEvents: 'none', opacity: 0.6 } : undefined}
+      />
+    </div>
+  ) 
 }

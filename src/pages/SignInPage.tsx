@@ -79,6 +79,7 @@ export function SignInPage() {
           <h1>Welcome back</h1>
           <p className="auth-subtitle">Sign in to pick up where you left off.</p>
           <GoogleSignInButton
+            flow="signin"
             disabled={busy}
             onCredential={(credential) => void completeSignIn(() => signInWithGoogle(credential))}
             onError={setError}
