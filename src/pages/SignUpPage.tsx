@@ -48,6 +48,7 @@ export function SignUpPage() {
           <h1>Create your account</h1>
           <p className="auth-subtitle">Build a workspace for your next great idea.</p>
           <GoogleSignInButton
+            flow="signup"
             disabled={busy}
             onCredential={(credential) => void completeSignIn(() => signInWithGoogle(credential))}
             onError={setError}
