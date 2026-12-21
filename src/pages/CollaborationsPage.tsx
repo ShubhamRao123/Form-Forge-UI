@@ -133,7 +133,11 @@ export function CollaborationsPage() {
             autoComplete="email"
             required
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => {
+              event.currentTarget.setCustomValidity('')
+              setEmail(event.target.value)
+            }}
+            onInvalid={(event) => event.currentTarget.setCustomValidity(t('emailRequired'))}
             placeholder={t('emailAddress')}
             aria-label={t('emailAddress')}
           />
