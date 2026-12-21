@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
+import { useTranslation } from '../context/i18n-context'
 
 interface ModalProps {
   title: string
@@ -10,6 +11,7 @@ interface ModalProps {
 }
 
 export function Modal({ title, description, onClose, children }: ModalProps) {
+  const { t } = useTranslation()
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
@@ -28,7 +30,7 @@ export function Modal({ title, description, onClose, children }: ModalProps) {
             <h2 id="modal-title">{title}</h2>
             {description && <p>{description}</p>}
           </div>
-          <button className="icon-button" aria-label="Close dialog" onClick={onClose}><X size={19} /></button>
+          <button className="icon-button" aria-label={t('closeDialog')} onClick={onClose}><X size={19} /></button>
         </div>
         {children}
       </section>

@@ -201,5 +201,14 @@
   "formNamePlaceholder": "যেমন পণ্যের মতামত",
   "imageDescription": "ছবির বিবরণ",
   "draftStatus": "খসড়া",
-  "archivedStatus": "সংরক্ষণাগারে রাখা"
+  "archivedStatus": "সংরক্ষণাগারে রাখা",
+  "folder": "ফোল্ডার",
+  "form": "ফর্ম",
+  "expandSidebar": "সাইডবার প্রসারিত করুন",
+  "collapseSidebar": "সাইডবার সংকুচিত করুন",
+  "createFormInFolder": "এই ফোল্ডারে একটি নতুন ফর্ম শুরু করুন।",
+  "createFormInWorkspace": "আপনার কর্মক্ষেত্রে একটি ফর্ম শুরু করুন।",
+  "signInFailed": "সাইন ইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",
+  "signUpFailed": "আপনার অ্যাকাউন্ট তৈরি করা যায়নি।",
+  "formCreateFailed": "ফর্ম তৈরি করা যায়নি।"
 }

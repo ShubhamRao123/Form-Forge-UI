@@ -201,5 +201,14 @@
   "formNamePlaceholder": "जैसे उत्पाद प्रतिक्रिया",
   "imageDescription": "छवि का विवरण",
   "draftStatus": "ड्राफ़्ट",
-  "archivedStatus": "संग्रहीत"
+  "archivedStatus": "संग्रहीत",
+  "folder": "फ़ोल्डर",
+  "form": "फ़ॉर्म",
+  "expandSidebar": "साइडबार फैलाएँ",
+  "collapseSidebar": "साइडबार समेटें",
+  "createFormInFolder": "इस फ़ोल्डर में नया फ़ॉर्म शुरू करें।",
+  "createFormInWorkspace": "अपने कार्यक्षेत्र में फ़ॉर्म शुरू करें।",
+  "signInFailed": "साइन इन नहीं हो सका। कृपया फिर कोशिश करें।",
+  "signUpFailed": "खाता नहीं बनाया जा सका।",
+  "formCreateFailed": "फ़ॉर्म नहीं बनाया जा सका।"
 }

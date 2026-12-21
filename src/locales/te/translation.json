@@ -201,5 +201,14 @@
   "formNamePlaceholder": "ఉదా. ఉత్పత్తి అభిప్రాయం",
   "imageDescription": "చిత్ర వివరణ",
   "draftStatus": "డ్రాఫ్ట్",
-  "archivedStatus": "ఆర్కైవ్ చేయబడింది"
+  "archivedStatus": "ఆర్కైవ్ చేయబడింది",
+  "folder": "ఫోల్డర్",
+  "form": "ఫారమ్",
+  "expandSidebar": "సైడ్‌బార్‌ను విస్తరించు",
+  "collapseSidebar": "సైడ్‌బార్‌ను కుదించు",
+  "createFormInFolder": "ఈ ఫోల్డర్‌లో కొత్త ఫారమ్‌ను ప్రారంభించండి.",
+  "createFormInWorkspace": "మీ కార్యస్థలంలో ఫారమ్‌ను ప్రారంభించండి.",
+  "signInFailed": "సైన్ ఇన్ విఫలమైంది. మళ్లీ ప్రయత్నించండి.",
+  "signUpFailed": "మీ ఖాతాను సృష్టించలేకపోయాం.",
+  "formCreateFailed": "ఫారమ్‌ను సృష్టించలేకపోయాం."
 }

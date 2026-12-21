@@ -201,5 +201,14 @@
   "formNamePlaceholder": "દા.ત. ઉત્પાદન પ્રતિસાદ",
   "imageDescription": "છબીનું વર્ણન",
   "draftStatus": "ડ્રાફ્ટ",
-  "archivedStatus": "સંગ્રહિત"
+  "archivedStatus": "સંગ્રહિત",
+  "folder": "ફોલ્ડર",
+  "form": "ફોર્મ",
+  "expandSidebar": "સાઇડબાર વિસ્તૃત કરો",
+  "collapseSidebar": "સાઇડબાર સંકુચિત કરો",
+  "createFormInFolder": "આ ફોલ્ડરમાં નવું ફોર્મ શરૂ કરો.",
+  "createFormInWorkspace": "તમારા કાર્યસ્થળમાં ફોર્મ શરૂ કરો.",
+  "signInFailed": "સાઇન ઇન નિષ્ફળ થયું. કૃપા કરીને ફરી પ્રયાસ કરો.",
+  "signUpFailed": "તમારું એકાઉન્ટ બનાવી શકાયું નથી.",
+  "formCreateFailed": "ફોર્મ બનાવી શકાયું નથી."
 }

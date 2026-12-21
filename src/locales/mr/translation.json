@@ -201,5 +201,14 @@
   "formNamePlaceholder": "उदा. उत्पादन अभिप्राय",
   "imageDescription": "प्रतिमेचे वर्णन",
   "draftStatus": "मसुदा",
-  "archivedStatus": "संग्रहित"
+  "archivedStatus": "संग्रहित",
+  "folder": "फोल्डर",
+  "form": "फॉर्म",
+  "expandSidebar": "साइडबार विस्तृत करा",
+  "collapseSidebar": "साइडबार आकुंचित करा",
+  "createFormInFolder": "या फोल्डरमध्ये नवीन फॉर्म सुरू करा.",
+  "createFormInWorkspace": "तुमच्या कार्यक्षेत्रात फॉर्म सुरू करा.",
+  "signInFailed": "साइन इन अयशस्वी झाले. कृपया पुन्हा प्रयत्न करा.",
+  "signUpFailed": "तुमचे खाते तयार करता आले नाही.",
+  "formCreateFailed": "फॉर्म तयार करता आला नाही."
 }

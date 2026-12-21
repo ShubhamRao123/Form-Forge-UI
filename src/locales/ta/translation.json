@@ -201,5 +201,14 @@
   "formNamePlaceholder": "எ.கா. தயாரிப்பு கருத்து",
   "imageDescription": "பட விளக்கம்",
   "draftStatus": "வரைவு",
-  "archivedStatus": "காப்பகப்படுத்தப்பட்டது"
+  "archivedStatus": "காப்பகப்படுத்தப்பட்டது",
+  "folder": "கோப்புறை",
+  "form": "படிவம்",
+  "expandSidebar": "பக்கப்பட்டியை விரிவாக்கு",
+  "collapseSidebar": "பக்கப்பட்டியைச் சுருக்கு",
+  "createFormInFolder": "இந்தக் கோப்புறையில் புதிய படிவத்தைத் தொடங்குங்கள்.",
+  "createFormInWorkspace": "உங்கள் பணியிடத்தில் படிவத்தைத் தொடங்குங்கள்.",
+  "signInFailed": "உள்நுழைய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+  "signUpFailed": "உங்கள் கணக்கை உருவாக்க முடியவில்லை.",
+  "formCreateFailed": "படிவத்தை உருவாக்க முடியவில்லை."
 }
