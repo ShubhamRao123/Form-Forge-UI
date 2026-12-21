@@ -44,6 +44,7 @@
   "oneLine": "One line of text",
   "fewSentences": "A few sentences",
   "emailAddress": "An email address",
+  "emailRequired": "Please enter a valid email address.",
   "chooseOption": "Choose one option",
   "yesNo": "A yes or no answer",
   "pickDate": "Pick a date",
