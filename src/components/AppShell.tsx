@@ -40,13 +40,13 @@ export function AppShell() {
         >
           {sidebarCollapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
         </button>
-        <NavLink to="/" className={`mb-[55px] ml-2 mt-[45px] flex h-[34px] items-center max-[800px]:mb-[44px] max-[800px]:ml-0 max-[800px]:mt-0 max-[620px]:hidden ${sidebarCollapsed ? 'w-11 justify-center mx-0' : ''}`}><BrandMark compact={sidebarCollapsed} /></NavLink>
+        <NavLink to="/" className={`mb-[55px] mt-[45px] flex h-[34px] items-center max-[800px]:mb-[44px] max-[800px]:ml-0 max-[800px]:mt-0 max-[620px]:hidden ${sidebarCollapsed ? 'ml-0 w-11 justify-center' : 'ml-2'}`}><BrandMark compact={sidebarCollapsed} /></NavLink>
         <div className={`mb-3 px-[10px] text-[11px] font-bold tracking-[1.15px] text-[#9aa39f] max-[800px]:hidden ${sidebarCollapsed ? 'hidden' : ''}`}>{t('workspace')}</div>
-        <nav className="grid gap-1 max-[800px]:w-full max-[800px]:justify-items-center max-[620px]:flex max-[620px]:w-[min(250px,100%)] max-[620px]:justify-around" aria-label={t('workspace')}>
-          <NavLink to="/" end className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center px-0 text-[0px]' : ''}`}>
-            <LayoutDashboard size={18} /> {t('overview')}
+        <nav className={`grid gap-1 max-[800px]:w-full max-[800px]:justify-items-center max-[620px]:flex max-[620px]:w-[min(250px,100%)] max-[620px]:justify-around ${sidebarCollapsed ? 'justify-items-center' : ''}`} aria-label={t('workspace')}>
+          <NavLink to="/" end className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center gap-0 px-0 text-[0px]' : ''}`}>
+            <LayoutDashboard size={18} className="shrink-0" /> {!sidebarCollapsed && <span className="truncate">{t('overview')}</span>}
           </NavLink>
-          <button type="button" className={`flex min-h-[42px] w-full items-center gap-[11px] rounded-lg border-0 bg-transparent px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${sidebarCollapsed ? 'w-11 justify-center px-0 text-[0px]' : ''}`} onClick={() => {
+          <button type="button" className={`flex min-h-[42px] w-full items-center gap-[11px] rounded-lg border-0 bg-transparent px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${sidebarCollapsed ? 'w-11 justify-center gap-0 px-0' : ''}`} onClick={() => {
             if (location.pathname === '/') {
               document.getElementById('folders-section')?.scrollIntoView({ behavior: 'smooth' })
             } else {
@@ -54,13 +54,14 @@ export function AppShell() {
               window.setTimeout(() => document.getElementById('folders-section')?.scrollIntoView({ behavior: 'smooth' }), 0)
             }
           }}>
-            <FolderClosed size={18} /> {t('myFolders')}
+            <FolderClosed size={18} className="shrink-0" />
+            {!sidebarCollapsed && <span className="truncate">{t('myFolders')}</span>}
           </button>
-          <NavLink to="/responses" className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center px-0 text-[0px]' : ''}`}>
-            <MessageSquareText size={18} /> {t('responses')}
+          <NavLink to="/responses" className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center gap-0 px-0 text-[0px]' : ''}`}>
+            <MessageSquareText size={18} className="shrink-0" /> {!sidebarCollapsed && <span className="truncate">{t('responses')}</span>}
           </NavLink>
-          <NavLink to="/collaborations" className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center px-0 text-[0px]' : ''}`}>
-            <UsersRound size={18} /> {t('collaborations')}
+          <NavLink to="/collaborations" className={({ isActive }) => `flex min-h-[42px] w-full items-center gap-[11px] rounded-lg px-[11px] text-left text-sm font-medium text-[#6f7975] hover:bg-[#edf4f0] hover:text-green dark:text-ink dark:hover:bg-green-soft max-[800px]:h-11 max-[800px]:w-11 max-[800px]:justify-center max-[800px]:p-0 max-[800px]:text-[0px] max-[620px]:h-11 max-[620px]:w-[52px] ${isActive ? 'bg-[#edf4f0] text-green dark:bg-green-soft' : ''} ${sidebarCollapsed ? 'w-11 justify-center gap-0 px-0 text-[0px]' : ''}`}>
+            <UsersRound size={18} className="shrink-0" /> {!sidebarCollapsed && <span className="truncate">{t('collaborations')}</span>}
           </NavLink>
         </nav>
         <div className="mt-auto max-[800px]:w-full max-[620px]:hidden">
